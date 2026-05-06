@@ -1,0 +1,11 @@
+## Kullanılmayan Veriler
+
+1. __Spotify ses özellikleri__ (Tempo, enerji, dans edilebilirlik, akustiklik vb.) belki bu süreçte en değerli deneysel veri kaynaklarından biri olabilirdi ama Spotify’ın 15 Mayıs 2025’te yaptığı WEB API güncellemesinden sonra bu ve benzer birkaç müzik analiz endpoint’ine olan erişim kısıtlandı. Bu sebeple Spotify ses özellikleri ana veri setine dahil edilmedi.
+
+2. **Youtube izlenmeleri**, Google Trends yerine yarışma öncesi popülerlik sinyali olarak kullanılabilirdi ama ülkelerin yarıştıkları vakitten önce olan izlenme sayılarına sadece Wayback Machine vb. bir platform üzerinden erişilebilirdim. Bunu yapmayı denedim ancak bu oldukça zahmetli, snapshot eksikliği yüzünden oldukça tutarsız ve gürültülü bir veri kaynağıydı. Bu sebeple Youtube izlenmeleri ana veri setine dahil edilmedi.
+
+3. Benzer şekilde, belirli platformlardan **streaming sayıları** da değerli bir veri kaynağı olabilirdi ama güncel dinlenme sayıları yarışma sonrası başarıdan güçlü biçimde etkilendiği için bu data leakage’a sebep olacaktı. Yarışma öncesi streaming sayılarını sistematik olan sunan bir platform bulamadığım için bu da ana veri setine dahil edilmedi.
+
+4. **Müzik türlerini** Wikipedia ve RateYourMusic platformlarından topladıktan sonra, dağınık tür etiketlerini LLM ile 8 kategoriye indirgedim. Ancak yaptığım denemelerde modelde bir iyileşme sağlanmadı. Birinci sebep, Eurovision’a katılan şarkıların çok çeşitli janrları olmamasıydı. Eurovision’un doğası gereği katılan neredeyse her şarkı pop veya pop etiketi içeren şarkılardan oluşuyordu. Veri çeşitliliği için şarkıların ikincil türlerini de kullandım; örneğin Pop-Rock türünde çekilen bir veri Rock kategorisinde sayıldı, buna rağmen model performansında bir iyileşme göremedim. Bu durumun ana sebebinin şarkı türlerinin arasında ayrımın keskin olmaması ve bu etiketlemenin çok öznel olması olduğunu düşünüyorum. Bu nedenle müzik türü özelliği ana veri setine dahil edilmedi.
+
+5. Bahis oranları, hali hazırda çok güçlü istatistiksel süreçlerden geçen bir veri kaynağı. Dışarıdan gelen hazır bir tahmin kaynağını modele eklemenin üzerimde çalıştığım fikirleri baltalayacağını düşündüm. O yüzden bunu da veri setine dahil etmedim.
